@@ -1,373 +1,508 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
 <title>KKH Revival Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@0,500;0,600;0,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap');
+/* ======================================================================
+   KKH Revival Project — community info page
+   Palette: warm ivory + champagne / metallic gold (logo-matched)
+   ====================================================================== */
 
 :root {
-  /* Palette — warm blush meets editorial black */
-  --bg: #FEFBF8;
-  --bg-card: #FFF5EE;
-  --fg: #1A1017;
-  --fg-muted: #6B5C64;
-  --accent: #C4467E;
-  --accent-soft: #F2D4E0;
-  --gold: #B8860B;
-  --gold-soft: #F5E6C8;
-  --divider: #E8DDD5;
-  --danger: #B33A3A;
-  --danger-soft: #FCEAEA;
-  --info-bg: #EDE7F6;
-  --info-fg: #4A148C;
-  --radius: 10px;
+  --bg: #FBF4EA;
+  --bg-card: #FFFDF8;
+  --fg: #2C2114;
+  --fg-muted: #857258;
 
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --gold: #B88A2E;
+  --gold-bright: #D9B45C;
+  --gold-deep: #7E5E24;
+  --gold-soft: #EFE1C4;
+  --gold-wash: #F7EEDC;
+  --copper: #A9682E;
+
+  --divider: #E7D6BC;
+  --danger: #A8492A;
+  --danger-soft: #F7E7DB;
+  --discord: #5865F2;
+
+  --radius: 12px;
+  --shadow-sm: 0 2px 10px -6px rgba(90, 64, 16, 0.25);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #110D0F;
-    --bg-card: #1C1519;
-    --fg: #F0EAE6;
-    --fg-muted: #A0939A;
-    --accent: #E06B9E;
-    --accent-soft: #3A1A2A;
-    --gold: #D4A843;
-    --gold-soft: #2A2010;
-    --divider: #2E2328;
-    --danger: #E06060;
-    --danger-soft: #2A1414;
-    --info-bg: #1E162A;
-    --info-fg: #C9A8F0;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #110D0F;
-  --bg-card: #1C1519;
-  --fg: #F0EAE6;
-  --fg-muted: #A0939A;
-  --accent: #E06B9E;
-  --accent-soft: #3A1A2A;
-  --gold: #D4A843;
-  --gold-soft: #2A2010;
-  --divider: #2E2328;
-  --danger: #E06060;
-  --danger-soft: #2A1414;
-  --info-bg: #1E162A;
-  --info-fg: #C9A8F0;
-  color-scheme: dark;
-}
+/* Light theme only — no dark mode. */
+
+* { box-sizing: border-box; }
 
 body {
-  background: var(--bg);
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--fg);
-  font-family: var(--font-body);
-  line-height: 1.65;
-  padding-inline: 20px;
-  max-width: 680px;
-  margin: 0 auto;
+  background: var(--bg);
 }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 700; }
+.wrap { max-width: 680px; margin: 0 auto; padding: 0 22px 3rem; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
+a { color: var(--gold-deep); }
 
-/* ── Header ── */
-.header {
+/* ── Hero ── */
+.hero {
   text-align: center;
-  padding: 3rem 0 2rem;
+  padding: 2.5rem 0 2rem;
+  margin-bottom: 2.25rem;
   border-bottom: 1px solid var(--divider);
-  margin-bottom: 2.5rem;
 }
-.header-label {
-  font-family: var(--font-body);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
+.logo {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 1.4rem;
+  border-radius: 8px;
 }
-.header h1 {
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
-  line-height: 1.15;
-  text-wrap: balance;
-  margin: 0 0 0.8rem;
+.eyebrow {
+  font-size: .72rem; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--gold-deep); margin: 0 0 .5rem;
 }
-.header p {
-  color: var(--fg-muted);
-  font-size: 0.95rem;
-  max-width: 480px;
-  margin: 0 auto;
+.hero h1 {
+  margin: 0; font-size: clamp(1.5rem, 4.5vw, 2rem);
+  font-weight: 600; color: var(--fg);
 }
 
-/* ── Notice Banner ── */
-.notice {
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 var(--radius) var(--radius) 0;
-  padding: 1rem 1.25rem;
-  margin-bottom: 2.5rem;
-  font-size: 0.9rem;
-  line-height: 1.55;
-}
-.notice strong { color: var(--accent); }
+/* ── Intro ── */
+.intro { font-size: .95rem; color: var(--fg-muted); margin: 0 0 2.5rem; }
+.intro strong { color: var(--fg); }
 
 /* ── Sections ── */
-.section { margin-bottom: 2.5rem; }
-.section h2 {
-  font-size: 1.35rem;
-  margin: 0 0 1rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--divider);
+.section { margin-bottom: 2.75rem; }
+.section > h2 {
+  font-size: 1.3rem; margin: 0 0 1.25rem;
+  padding-bottom: .5rem; border-bottom: 2px solid var(--gold-soft);
+}
+.section h3 {
+  font-size: 1rem; font-weight: 600;
+  margin: 1.75rem 0 .9rem; color: var(--gold-deep);
+  letter-spacing: .01em;
 }
 
-/* ── FAQ items ── */
-.faq-item {
-  margin-bottom: 1.5rem;
-}
-.faq-q {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.05rem;
-  margin: 0 0 0.35rem;
-  color: var(--fg);
-}
-.faq-a {
-  color: var(--fg-muted);
-  font-size: 0.92rem;
-  margin: 0;
-}
+/* ── FAQ ── */
+.faq { margin-bottom: 1.3rem; }
+.faq-q { font-weight: 600; font-family: var(--font-body); margin: 0 0 .25rem; color: var(--fg); }
+.faq-a { margin: 0; color: var(--fg-muted); font-size: .92rem; }
 .faq-a strong { color: var(--fg); font-weight: 600; }
 
-/* ── Download cards ── */
-.downloads {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1rem;
+/* ── Notes / callouts ── */
+.note {
+  background: var(--gold-wash);
+  border: 1px solid var(--divider);
+  border-left: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: .95rem 1.15rem;
+  font-size: .9rem;
+  margin: 0 0 1rem;
 }
-.dl-card {
+.note strong { color: var(--gold-deep); }
+
+/* ── Update notes list ── */
+.whatsnew { list-style: none; padding: 0; margin: 0; }
+.whatsnew li {
+  position: relative; padding-left: 1.6rem; margin-bottom: .7rem; font-size: .95rem;
+}
+.whatsnew li::before {
+  content: "★"; position: absolute; left: 0; top: 0;
+  color: var(--gold); font-size: .9rem;
+}
+.whatsnew strong { color: var(--fg); font-weight: 600; }
+
+/* ── Version cards (Discord) ── */
+.cards { display: flex; flex-direction: column; gap: .75rem; }
+.card {
   background: var(--bg-card);
   border: 1px solid var(--divider);
   border-radius: var(--radius);
-  padding: 1rem 1.25rem;
+  padding: 1rem 1.2rem;
 }
-.dl-card-name {
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin: 0 0 0.2rem;
-}
-.dl-card-desc {
-  font-size: 0.82rem;
-  color: var(--fg-muted);
-  margin: 0;
-}
-.dl-card.mod { border-left: 3px solid var(--gold); }
-.dl-card.mod .dl-card-name { color: var(--gold); }
-.dl-card.tester { border-left: 3px solid var(--danger); opacity: 0.6; }
-.dl-card.normal { border-left: 3px solid var(--accent); }
+.card .card-name { font-weight: 600; font-size: .98rem; margin: 0 0 .2rem; color: var(--fg); }
+.card .card-desc { font-size: .86rem; color: var(--fg-muted); margin: 0; }
+.card.discord { border-left: 3px solid var(--discord); text-decoration: none; color: inherit; display: block; }
+.card.discord .card-name { color: var(--discord); }
 
-/* ── Warning box ── */
-.warning-box {
-  background: var(--danger-soft);
-  border: 1px solid var(--danger);
+/* ── Download wizard ── */
+.wizard {
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
   border-radius: var(--radius);
-  padding: 1.25rem 1.5rem;
-  margin: 1.25rem 0;
+  padding: 1.4rem 1.4rem 1.5rem;
+  box-shadow: var(--shadow-sm);
 }
-.warning-box p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
+.wiz-step + .wiz-step { margin-top: 1.4rem; }
+.wiz-q {
+  font-weight: 600; margin: 0 0 .75rem; color: var(--fg);
+  display: flex; align-items: center; gap: .5rem;
 }
-.warning-box p + p { margin-top: 0.75rem; }
-.warning-title {
-  font-weight: 700;
-  color: var(--danger);
-  font-size: 0.95rem;
-  margin: 0 0 0.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+.wiz-q .num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: var(--gold-soft); color: var(--gold-deep);
+  font-size: .8rem; font-weight: 700; flex: none;
 }
-
-/* ── Tip box ── */
-.tip-box {
-  background: var(--info-bg);
+.wiz-opts { display: flex; gap: .7rem; flex-wrap: wrap; }
+.wiz-btn {
+  flex: 1; min-width: 130px;
+  font-family: var(--font-body); font-size: .95rem; font-weight: 600;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1.5px solid var(--divider);
   border-radius: var(--radius);
-  padding: 1.15rem 1.35rem;
-  margin: 1.25rem 0;
+  padding: .85rem 1rem;
+  cursor: pointer;
+  transition: border-color .15s, background .15s, transform .1s;
 }
-.tip-box p {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--info-fg);
-  line-height: 1.6;
+.wiz-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+.wiz-btn.selected {
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--gold-deep);
+  box-shadow: inset 0 0 0 1px var(--gold);
 }
-.tip-title {
-  font-weight: 700;
-  font-size: 0.9rem;
-  margin: 0 0 0.35rem;
-  color: var(--info-fg);
+.wiz-btn small { display: block; font-weight: 400; font-size: .76rem; color: var(--fg-muted); margin-top: .15rem; }
+
+.wiz-result {
+  margin-top: 1.5rem; padding-top: 1.3rem;
+  border-top: 1px solid var(--divider);
+  text-align: center;
+}
+.wiz-chosen { font-size: .9rem; color: var(--fg-muted); margin: 0 0 .9rem; }
+.wiz-chosen b { color: var(--gold-deep); }
+.dl-link {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #3a2b0d; font-weight: 600; font-size: .95rem;
+  text-decoration: none;
+  padding: .7rem 2rem; border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: filter .15s, transform .15s;
+}
+.dl-link:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.dl-link.disabled { opacity: .55; pointer-events: none; }
+.wiz-reset {
+  display: block; margin: .9rem auto 0;
+  background: none; border: none; cursor: pointer;
+  color: var(--fg-muted); font-family: var(--font-body);
+  font-size: .82rem; text-decoration: underline;
 }
 
-/* ── Steps ── */
-.steps { counter-reset: step; }
-.step {
-  counter-increment: step;
-  position: relative;
-  padding-left: 2.5rem;
-  margin-bottom: 1.5rem;
+/* ── Mod features ── */
+.feature-list { list-style: none; padding: 0; margin: .5rem 0 0; }
+.feature-list li {
+  position: relative; padding-left: 1.3rem; margin-bottom: .5rem; font-size: .92rem;
 }
-.step::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 0.1em;
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.feature-list li::before {
+  content: ""; position: absolute; left: 0; top: .55em;
+  width: 7px; height: 7px; border-radius: 2px;
+  background: var(--gold); transform: rotate(45deg);
 }
-.step p { margin: 0 0 0.5rem; font-size: 0.92rem; }
+.feature-list .muted { color: var(--fg-muted); font-size: .85rem; }
+
+.highlight {
+  background: var(--bg-card);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+  margin: 0 0 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.highlight .tag {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #3a2b0d; font-size: .68rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .2rem .6rem; border-radius: 999px; margin-bottom: .5rem;
+}
+.highlight h4 { margin: 0 0 .35rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; }
+.highlight p { margin: 0; font-size: .9rem; }
+.highlight .warn { margin-top: .6rem; color: var(--danger); font-size: .85rem; }
 
 /* ── Footer ── */
 .footer {
-  text-align: center;
-  padding: 2rem 0;
-  border-top: 1px solid var(--divider);
-  margin-top: 1rem;
-  color: var(--fg-muted);
-  font-size: 0.8rem;
+  text-align: center; padding: 2rem 0 .5rem;
+  border-top: 1px solid var(--divider); margin-top: 1rem;
+  color: var(--fg-muted); font-size: .8rem;
 }
 </style>
+</head>
+<body>
+<div class="wrap">
 
-<div class="header">
-  <div class="header-label">Community Masterpost</div>
-  <h1>Kim Kardashian: Hollywood Revival Project</h1>
-  <p>Everything you need to know before downloading. Please read this entire post before asking questions.</p>
-</div>
+  <!-- ══════════ HERO ══════════ -->
+  <header class="hero">
+    <!-- Logo banner. Keep banner.png in this folder when deploying. -->
+    <img class="logo" src="banner.png" alt="Kim Kardashian: Hollywood">
+    <p class="eyebrow">Revival Project</p>
+    <h1>The full version is here</h1>
+  </header>
 
-<div class="notice">
-  <strong>What is this project?</strong> The KKH Revival Project is a fan-led effort to bring back <em>Kim Kardashian: Hollywood</em> as a playable game through a custom APK. The game's original servers were shut down, and this project works to restore and rebuild as much of the experience as possible. It's a work in progress — many features are being recovered, and some may never be fully restored.
-</div>
+  <!-- ══════════ INTRO ══════════ -->
+  <p class="intro">
+    The KKH Revival Project is a fan-led effort to bring back
+    <strong><em>Kim Kardashian: Hollywood</em></strong> as a playable game through a custom APK,
+    after the original servers were shut down. Many features have been recovered, and some may
+    never be fully restored.
+  </p>
 
-<!-- ── FAQ ── -->
-<div class="section">
-  <h2>Frequently Asked Questions</h2>
+  <!-- ══════════ UPDATE NOTES ══════════ -->
+  <section class="section">
+    <h2>Update Notes</h2>
+    <ul class="whatsnew">
+      <li><strong>All quests are now unlocked</strong> — over 4,000 of them.</li>
+      <li><strong>All seasonal quests</strong> should now work.</li>
+      <li>A <strong>Mod Menu version</strong> is now available.</li>
+      <li><strong>Tokyo map fixed</strong> — PopGlam Tokyo is now enterable.</li>
+    </ul>
+  </section>
 
-  <div class="faq-item">
-    <p class="faq-q">Where is it available?</p>
-    <p class="faq-a"><strong>Android phones and tablets.</strong> You can also play on a Windows laptop or PC by downloading an Android emulator such as BlueStacks and running the APK through that.</p>
-  </div>
+  <!-- ══════════ DOWNLOADS ══════════ -->
+  <section class="section">
+    <h2>Downloads</h2>
 
-  <div class="faq-item">
-    <p class="faq-q">Why isn't it available on iOS?</p>
-    <p class="faq-a">iOS makes sideloading apps extremely difficult by design. Apple's operating system doesn't allow you to simply install an APK file the way Android does — it requires signed IPAs, developer certificates, or jailbreaking, all of which are unreliable and constantly changing. Because of these restrictions, an iOS version is not currently feasible.</p>
-  </div>
-
-  <div class="faq-item">
-    <p class="faq-q">When is the next version coming out?</p>
-    <p class="faq-a">There is no set release date. Updates are announced when they're ready. Keep an eye on the announcements channel for the latest news.</p>
-  </div>
-
-  <div class="faq-item">
-    <p class="faq-q">Will I have to reinstall and wipe my data again on the next version?</p>
-    <p class="faq-a">Possibly. This is not yet known and will depend on the changes made. Installation instructions will be provided with each new release.</p>
-  </div>
-
-  <div class="faq-item">
-    <p class="faq-q">I found a bug. What do I do?</p>
-    <p class="faq-a">Report it in the <strong>bug reports channel</strong> in the <strong>Development server</strong>. Please include as much detail as you can — what you were doing, what happened, and any screenshots if possible.</p>
-  </div>
-
-  <div class="faq-item">
-    <p class="faq-q">Why isn't a certain feature working?</p>
-    <p class="faq-a">Many parts of the game are still incomplete. Some of the original game's assets may be permanently irrecoverable. Stay up to date with what the team finds by regularly checking the <strong>announcements channel</strong>.</p>
-  </div>
-</div>
-
-<!-- ── Downloads ── -->
-<div class="section">
-  <h2>Downloads</h2>
-  <p style="font-size:0.92rem; color:var(--fg-muted); margin: 0 0 0.75rem;">Download the APK from the links below. Two versions are available:</p>
-
-  <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;">
-    <a href="https://mega.nz/file/bSRHAJJC#I-L7fc6Dh8SOLHlyaIonGhNmDHlLgaR2-YZU7CjTTy4" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:0.5rem; background:var(--accent); color:#fff; font-weight:600; font-size:0.9rem; padding:0.65rem 1.35rem; border-radius:var(--radius); text-decoration:none; flex:1; min-width:200px; justify-content:center;">Normal Version</a>
-    <a href="https://mega.nz/file/2aJg1A4L#iu1Q-R-N8rygL63o-VSjTAlHbAvIc-hz-r-mVyZneoU" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:0.5rem; background:var(--gold); color:#fff; font-weight:600; font-size:0.9rem; padding:0.65rem 1.35rem; border-radius:var(--radius); text-decoration:none; flex:1; min-width:200px; justify-content:center;">Modded Version</a>
-  </div>
-
-  <div class="downloads">
-    <div class="dl-card normal">
-      <p class="dl-card-name">Normal Version</p>
-      <p class="dl-card-desc">Standard gameplay experience. There is currently no way to purchase energy or K-Stars in-game.</p>
+    <div class="note">
+      <strong>Every version</strong> comes with unlimited diamonds and dyes — there's currently no other way to get them.
     </div>
-    <div class="dl-card mod">
-      <p class="dl-card-name">Modded Version</p>
-      <p class="dl-card-desc">Unlimited energy, K-Stars, and all clothes unlocked. A mod menu version may be made available later.</p>
+    <div class="note">
+      <strong>A note on clothes:</strong> for the <strong>Normal</strong> version you choose whether <strong>all clothes</strong> are unlocked (including SYS and seasonal events) or only the ones you've unlocked yourself. The <strong>Mod Menu</strong> version includes an <strong>Unlock All Clothes</strong> toggle you can switch anytime.
     </div>
-  </div>
-</div>
 
-<!-- ── Upgrading ── -->
-<div class="section">
-  <h2>Upgrading from a Previous Version</h2>
-  <p style="font-size:0.92rem;">If you have any previous version of the APK installed (e.g. v1.6), follow these steps <strong>before</strong> installing the new one.</p>
+    <h3>Pick your version</h3>
+    <!-- TODO: paste the 4 MEGA links into the LINKS object in the <script> at the bottom. -->
+    <div class="wizard" id="wizard">
+      <div class="wiz-step" data-step="1">
+        <p class="wiz-q"><span class="num">1</span> Which version?</p>
+        <div class="wiz-opts">
+          <button type="button" class="wiz-btn" data-ver="normal">Normal
+            <small>Standard gameplay</small>
+          </button>
+          <button type="button" class="wiz-btn" data-ver="mod">Mod Menu
+            <small>Adds the in-game mod menu</small>
+          </button>
+        </div>
+      </div>
 
-  <div class="steps">
-    <div class="step">
-      <p><strong>Uninstall the old APK.</strong> Press and hold the app icon (on an emulator, this may be a right-click) and select <em>Uninstall</em>. This will reset your data — that is intentional and necessary.</p>
+      <div class="wiz-step" data-step="2" hidden>
+        <p class="wiz-q"><span class="num">2</span> VIP?</p>
+        <div class="wiz-opts">
+          <button type="button" class="wiz-btn" data-vip="none">No VIP</button>
+          <button type="button" class="wiz-btn" data-vip="gold">Gold VIP</button>
+        </div>
+      </div>
+
+      <div class="wiz-step" data-step="3" hidden>
+        <p class="wiz-q"><span class="num">3</span> Clothes?</p>
+        <div class="wiz-opts">
+          <button type="button" class="wiz-btn" data-clothes="all">All clothes unlocked</button>
+          <button type="button" class="wiz-btn" data-clothes="own">Only what I've unlocked</button>
+        </div>
+      </div>
+
+      <div class="wiz-result" id="wizResult" hidden>
+        <p class="wiz-chosen" id="wizChosen"></p>
+        <a class="dl-link disabled" id="wizDownload" href="#" target="_blank" rel="noopener">Download</a>
+        <button type="button" class="wiz-reset" id="wizReset">Start over</button>
+      </div>
     </div>
-    <div class="step">
-      <p><strong>Download and install the new version</strong> from the Drive link provided in the server.</p>
+
+    <h3>Mod Menu Features</h3>
+    <p class="faq-a" style="margin-bottom:1rem;">Included in the Mod Menu version.</p>
+
+    <div class="highlight">
+      <span class="tag">★ Most useful</span>
+      <h4>2-Tap 5-Star</h4>
+      <p>Complete an event by tapping a single star, instead of grinding the whole thing out.</p>
+      <p class="warn">Can cause glitches (for example with the Vow Renewal goal), so it's best to turn it off for those. It does <strong>not</strong> raise relationships accurately — professional or romantic.</p>
     </div>
+
+    <ul class="feature-list">
+      <li>Unlock all clothes <span class="muted">(toggle)</span></li>
+      <li>No-drain cash</li>
+      <li>No-drain energy <span class="muted">(broken on some emulators and devices)</span></li>
+      <li>No-drain K-Stars</li>
+      <li>+50k cash</li>
+      <li>+5k K-Stars</li>
+      <li>+50 energy</li>
+    </ul>
+  </section>
+
+  <!-- ══════════ FAQ ══════════ -->
+  <section class="section">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq">
+      <p class="faq-q">Where is it available?</p>
+      <p class="faq-a">Android phones and tablets, and on PC or laptop by running an Android emulator such as BlueStacks.</p>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">Is there an iOS version?</p>
+      <p class="faq-a">There are some people working on an iOS version. Nothing to announce for now.</p>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">What's next?</p>
+      <p class="faq-a">We're planning to add custom content into the game, along with the usual bug fixes — but we'll see what the future holds.</p>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">Can I install this version over a previous one?</p>
+      <p class="faq-a">It's recommended not to install this over a previous version of the <strong>Revival</strong> APK, as it may introduce bugs. A clean install is safer.</p>
+    </div>
+  </section>
+
+  <!-- ══════════ DISCORD ══════════ -->
+  <section class="section">
+    <h2>Discord Servers</h2>
+    <div class="cards">
+      <a class="card discord" href="https://discord.gg/5g4XVcYwaj" target="_blank" rel="noopener">
+        <p class="card-name">Development Server</p>
+        <p class="card-desc">Bug reports, announcements, and development updates. This is where you report issues.</p>
+      </a>
+      <a class="card discord" href="https://discord.gg/QXpxPmph7M" target="_blank" rel="noopener">
+        <p class="card-name">Community Server</p>
+        <p class="card-desc">The main community hub for players to chat, share, and hang out.</p>
+      </a>
+    </div>
+  </section>
+
+  <div class="footer">
+    KKH Revival Project — a fan-made community project.
   </div>
 
-  <div class="warning-box">
-    <p class="warning-title">⚠ Do not skip the uninstall</p>
-    <p>If you install the new version over the old one without uninstalling first, your progress may appear to carry over — but you will encounter <strong>unfixable bugs</strong>, and your main storyline will have <strong>locks that cannot be removed</strong>.</p>
-    <p>The developers will not fix these issues, as they cannot be responsible for problems caused by not following the installation instructions.</p>
-  </div>
 </div>
 
-<!-- ── Gameplay Tips ── -->
-<div class="section">
-  <h2>Important Gameplay Tips</h2>
+<script>
+/* ========= Download wizard ========= */
+/* Paste your 6 MEGA links here. Leave as "" until you have them.
+   Normal has a clothes choice (all = every outfit unlocked, own = only what you've unlocked).
+   Mod Menu has no clothes link — it uses the in-game Unlock All Clothes toggle. */
+const LINKS = {
+  normal_none_all: "",
+  normal_none_own: "",
+  normal_gold_all: "",
+  normal_gold_own: "",
+  mod_none:        "",
+  mod_gold:        ""
+};
 
-  <div class="tip-box">
-    <p class="tip-title">Complete Kim's house quests immediately</p>
-    <p>If you receive a quest to go and talk to Kim at her house, do it straight away. Don't let these quests pile up — having multiple active at once can cause conflicting goals and break your quest progression.</p>
-  </div>
+const LABELS = {
+  normal: "Normal",
+  mod:    "Mod Menu",
+  none:   "No VIP",
+  gold:   "Gold VIP",
+  all:    "All clothes unlocked",
+  own:    "Only unlocked clothes"
+};
 
-  <div class="tip-box">
-    <p class="tip-title">Do the main storyline first</p>
-    <p>Avoid taking on VIP quests until you've progressed through the main storyline. Doing VIP quests too early can cause conflicts. This is a legacy issue from the original Glu code and may be addressed in future versions.</p>
-  </div>
-</div>
+(function () {
+  const wiz      = document.getElementById('wizard');
+  const step2    = wiz.querySelector('[data-step="2"]');
+  const step3    = wiz.querySelector('[data-step="3"]');
+  const result   = document.getElementById('wizResult');
+  const chosen   = document.getElementById('wizChosen');
+  const download = document.getElementById('wizDownload');
+  const reset    = document.getElementById('wizReset');
 
-<!-- ── Discord ── -->
-<div class="section">
-  <h2>Discord Servers</h2>
-  <div class="downloads">
-    <a href="https://discord.gg/5g4XVcYwaj" target="_blank" rel="noopener" class="dl-card" style="text-decoration:none; color:var(--fg); border-left:3px solid #5865F2;">
-      <p class="dl-card-name" style="color:#5865F2;">Development Server</p>
-      <p class="dl-card-desc">Bug reports, announcements, and development updates. This is where you report issues.</p>
-    </a>
-    <a href="https://discord.com/invite/yrGXQJm9Y" target="_blank" rel="noopener" class="dl-card" style="text-decoration:none; color:var(--fg); border-left:3px solid #5865F2;">
-      <p class="dl-card-name" style="color:#5865F2;">Community Server</p>
-      <p class="dl-card-desc">The main community hub for players to chat, share, and hang out.</p>
-    </a>
-  </div>
-</div>
+  let ver = null, vip = null, clothes = null;
 
-<div class="footer">
-  KKH Revival Project — Fan-made community effort
-</div>
+  function clearSel(selector) {
+    wiz.querySelectorAll(selector).forEach(b => b.classList.remove('selected'));
+  }
 
-</body></html>
+  function showResult(key, label) {
+    const link = LINKS[key];
+    chosen.innerHTML = "You picked " + label;
+    if (link) {
+      download.href = link;
+      download.classList.remove('disabled');
+      download.textContent = "Download";
+    } else {
+      download.href = "#";
+      download.classList.add('disabled');
+      download.textContent = "Link coming soon";
+    }
+    result.hidden = false;
+  }
+
+  function recompute() {
+    if (!ver) { step2.hidden = true; step3.hidden = true; result.hidden = true; return; }
+    step2.hidden = false;
+
+    if (ver === 'mod') {
+      step3.hidden = true;
+      if (vip) {
+        showResult("mod_" + vip, "<b>Mod Menu</b> · <b>" + LABELS[vip] + "</b>");
+      } else {
+        result.hidden = true;
+      }
+      return;
+    }
+
+    /* Normal path — adds the clothes step */
+    if (!vip) { step3.hidden = true; result.hidden = true; return; }
+    step3.hidden = false;
+    if (clothes) {
+      showResult("normal_" + vip + "_" + clothes,
+        "<b>Normal</b> · <b>" + LABELS[vip] + "</b> · <b>" + LABELS[clothes] + "</b>");
+    } else {
+      result.hidden = true;
+    }
+  }
+
+  wiz.querySelectorAll('[data-ver]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ver = btn.dataset.ver;
+      clearSel('[data-ver]');
+      btn.classList.add('selected');
+      recompute();
+    });
+  });
+
+  wiz.querySelectorAll('[data-vip]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      vip = btn.dataset.vip;
+      clearSel('[data-vip]');
+      btn.classList.add('selected');
+      recompute();
+    });
+  });
+
+  wiz.querySelectorAll('[data-clothes]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      clothes = btn.dataset.clothes;
+      clearSel('[data-clothes]');
+      btn.classList.add('selected');
+      recompute();
+    });
+  });
+
+  reset.addEventListener('click', () => {
+    ver = null; vip = null; clothes = null;
+    clearSel('.wiz-btn');
+    step2.hidden = true;
+    step3.hidden = true;
+    result.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>
