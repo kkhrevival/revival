@@ -127,6 +127,32 @@ a { color: var(--gold-deep); }
 }
 .whatsnew strong { color: var(--fg); font-weight: 600; }
 
+/* ── Release tag ── */
+.release-tag {
+  font-size: .78rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  color: var(--gold-deep); margin: 0 0 .9rem;
+}
+
+/* ── Old changelogs (collapsible) ── */
+.changelog {
+  margin-top: 1.9rem;
+  border-top: 1px solid var(--divider);
+  padding-top: 1.1rem;
+}
+.changelog summary {
+  cursor: pointer; list-style: none;
+  font-weight: 600; font-size: .95rem; color: var(--gold-deep);
+  user-select: none;
+}
+.changelog summary::-webkit-details-marker { display: none; }
+.changelog summary::before { content: "▸"; display: inline-block; margin-right: .5rem; transition: transform .15s; }
+.changelog[open] summary::before { transform: rotate(90deg); }
+.changelog-entry { margin-top: 1.3rem; }
+.changelog-entry + .changelog-entry {
+  border-top: 1px dashed var(--divider); padding-top: 1.2rem;
+}
+
 /* ── Version cards (Discord) ── */
 .cards { display: flex; flex-direction: column; gap: .75rem; }
 .card {
@@ -198,6 +224,14 @@ a { color: var(--gold-deep); }
 }
 .dl-link:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .dl-link.disabled { opacity: .55; pointer-events: none; }
+.dl-links { display: flex; gap: .7rem; justify-content: center; flex-wrap: wrap; }
+.dl-link-alt {
+  background: var(--bg);
+  color: var(--gold-deep);
+  border: 1.5px solid var(--gold);
+  box-shadow: none;
+}
+.dl-link-alt:hover { filter: none; background: var(--gold-wash); }
 .wiz-reset {
   display: block; margin: .9rem auto 0;
   background: none; border: none; cursor: pointer;
@@ -264,14 +298,31 @@ a { color: var(--gold-deep); }
   </p>
 
   <!-- ══════════ UPDATE NOTES ══════════ -->
+  <!-- NEW RELEASE: put the latest notes here. Move the previous block down into
+       <details class="changelog"> as a new .changelog-entry (newest first). -->
   <section class="section">
     <h2>Update Notes</h2>
+    <p class="release-tag">v2.1.0</p>
     <ul class="whatsnew">
-      <li><strong>All quests are now unlocked</strong> — over 4,000 of them.</li>
-      <li><strong>All seasonal quests</strong> should now work.</li>
-      <li>A <strong>Mod Menu version</strong> is now available.</li>
-      <li><strong>Tokyo map fixed</strong> — PopGlam Tokyo is now enterable.</li>
+      <li><strong>Fixed dyeing clothes</strong> in the Mod Menu version.</li>
+      <li>Attempted to fix the bug where <strong>pets and Kollections</strong> disappear.</li>
+      <li>Attempted to fix the <strong>Mod Menu not opening</strong> on some devices.</li>
     </ul>
+
+    <details class="changelog">
+      <summary>Old changelogs</summary>
+
+      <div class="changelog-entry">
+        <p class="release-tag">Full version release</p>
+        <ul class="whatsnew">
+          <li><strong>All quests are now unlocked</strong> — over 4,000 of them.</li>
+          <li><strong>All seasonal quests</strong> should now work.</li>
+          <li>A <strong>Mod Menu version</strong> is now available.</li>
+          <li><strong>Tokyo map fixed</strong> — PopGlam Tokyo is now enterable.</li>
+        </ul>
+      </div>
+
+    </details>
   </section>
 
   <!-- ══════════ DOWNLOADS ══════════ -->
@@ -286,7 +337,6 @@ a { color: var(--gold-deep); }
     </div>
 
     <h3>Pick your version</h3>
-    <!-- TODO: paste the 4 MEGA links into the LINKS object in the <script> at the bottom. -->
     <div class="wizard" id="wizard">
       <div class="wiz-step" data-step="1">
         <p class="wiz-q"><span class="num">1</span> Which version?</p>
@@ -318,7 +368,10 @@ a { color: var(--gold-deep); }
 
       <div class="wiz-result" id="wizResult" hidden>
         <p class="wiz-chosen" id="wizChosen"></p>
-        <a class="dl-link disabled" id="wizDownload" href="#" target="_blank" rel="noopener">Download</a>
+        <div class="dl-links">
+          <a class="dl-link disabled" id="wizDownloadMega" href="#" target="_blank" rel="noopener">MEGA</a>
+          <a class="dl-link dl-link-alt disabled" id="wizDownloadMf" href="#" target="_blank" rel="noopener">MediaFire</a>
+        </div>
         <button type="button" class="wiz-reset" id="wizReset">Start over</button>
       </div>
     </div>
@@ -350,7 +403,17 @@ a { color: var(--gold-deep); }
 
     <div class="faq">
       <p class="faq-q">Where is it available?</p>
-      <p class="faq-a">Android phones and tablets, and on PC or laptop by running an Android emulator such as BlueStacks.</p>
+      <p class="faq-a">It runs on:</p>
+      <ul class="feature-list">
+        <li>64-bit Android phones and tablets, natively</li>
+        <li>Windows PCs and laptops, through an emulator like LDPlayer 14 or 64-bit BlueStacks</li>
+        <li>MacBooks with Apple silicon chips, through BlueStacks Air</li>
+      </ul>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">What emulator should I use?</p>
+      <p class="faq-a">On a MacBook with an Apple silicon chip, use <strong>BlueStacks Air</strong>. On Windows, use <strong>LDPlayer 14</strong>, or BlueStacks with a <strong>64-bit instance</strong>.</p>
     </div>
 
     <div class="faq">
@@ -359,13 +422,33 @@ a { color: var(--gold-deep); }
     </div>
 
     <div class="faq">
-      <p class="faq-q">What's next?</p>
-      <p class="faq-a">We're planning to add custom content into the game, along with the usual bug fixes — but we'll see what the future holds.</p>
+      <p class="faq-q">Why am I getting quests out of order?</p>
+      <p class="faq-a">Unfortunately this is just how the game was by the end of its life — a lot of the quests became out of order.</p>
     </div>
 
     <div class="faq">
-      <p class="faq-q">Can I install this version over a previous one?</p>
-      <p class="faq-a">It's recommended not to install this over a previous version of the <strong>Revival</strong> APK, as it may introduce bugs. A clean install is safer.</p>
+      <p class="faq-q">Why am I getting a bug?</p>
+      <p class="faq-a">Report it in our <a href="https://discord.gg/5g4XVcYwaj" target="_blank" rel="noopener">Development Server</a>.</p>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">Can I log into Facebook or Google to get my old save?</p>
+      <p class="faq-a">No. There are no saving features right now, as this is an offline version. You also can't access Squads or Share Your Style.</p>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">Can I install new versions over the old one?</p>
+      <p class="faq-a">Yes! Anything from <strong>v2.0.0</strong> onwards is compatible with each other, so you can install a newer version straight over it. If you're on an older Revival build (<strong>v1.9.2</strong> or earlier), you'll need to uninstall the old version first and then install the new one.</p>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">How do I install an updated version?</p>
+      <p class="faq-a">Download the APK and install it the same way you did last time — it'll reinstall over your existing version. It's worth deleting the APK from your downloads afterwards, as it takes up a lot of space.</p>
+    </div>
+
+    <div class="faq">
+      <p class="faq-q">What's next?</p>
+      <p class="faq-a">We're planning to add custom content into the game, along with the usual bug fixes — but we'll see what the future holds.</p>
     </div>
   </section>
 
@@ -395,7 +478,6 @@ a { color: var(--gold-deep); }
     </p>
   </section>
 
-   
   <div class="footer">
     KKH Revival Project — a fan-made community project.
   </div>
@@ -404,16 +486,27 @@ a { color: var(--gold-deep); }
 
 <script>
 /* ========= Download wizard ========= */
-/* Paste your 6 MEGA links here. Leave as "" until you have them.
+/* Two mirrors per file: MEGA and MediaFire. Paste links into the matching key.
+   Leave a link as "" and its button shows "Link coming soon" (disabled).
    Normal has a clothes choice (all = every outfit unlocked, own = only what you've unlocked).
    Mod Menu has no clothes link — it uses the in-game Unlock All Clothes toggle. */
-const LINKS = {
-  normal_none_all: "https://mega.nz/file/fCZXkRZC#gY2vH37NPT0YuDSsiOND4a7hVUahRJX85Yo8c5LQAjQ",
-  normal_none_own: "https://mega.nz/file/XGYRgaRY#DFF0j2aj_ejDgWhL5c0mQTM7Q8165pvgl_VB-vMroNo",
-  normal_gold_all: "https://mega.nz/file/rfhSQJJS#HGWf-lj0Vf-Nkg6wwy7H0J2YfjOb5Q1q_GDCHupWZlI",
-  normal_gold_own: "https://mega.nz/file/3GI3mQjY#tyP4-HLEH4fcg99ynQlQZYnJ6xpWhCXT0TTNq_ji7hQ",
-  mod_none:        "https://mega.nz/file/yK4xEQbD#McP5RuHrcZ9w68XKLnDlEIOnVaFj5_TdoUFPy6_rvsY",
-  mod_gold:        "https://mega.nz/file/GDoxiKwZ#5n9XZuHMybMQoywka10hLtvkNnWNa3bmvp4sGAjLwQo"
+const LINKS_MEGA = {
+  normal_none_all: "https://mega.nz/file/WSRWUSZC#6GLdty0deCHts8_Q6XXH6vwawUFa8og-U2jRHLihguM",
+  normal_none_own: "https://mega.nz/file/GKICTT6S#J4RGjYnHgrAT1vOw2dVPpkJ-Xi8zV-NVhzoMqw7bNBI",
+  normal_gold_all: "https://mega.nz/file/HGxXhQiB#CX3MB_gXJYecQ6LZNUtSHMZsJ10x8a74RVjMnR-shAo",
+  normal_gold_own: "https://mega.nz/file/KHYXxJiK#VhcvcsAYoWmAHZsdLnrCXhexaoEUi8_Su-FuIp9xXyg",
+  mod_none:        "https://mega.nz/file/HG4zEL4I#HXlcA5gD3gF-SVncb7-isoNT_xvReWVUtaJXi39Gmy8",
+  mod_gold:        "https://mega.nz/file/zehBnTAB#eifi17HzRPgFkIp0gD3Ck9TNvzgLnw7l08r9Cp0lzoM"
+};
+
+/* MediaFire mirrors — paste the matching links here. */
+const LINKS_MF = {
+  normal_none_all: "https://www.mediafire.com/file/d68wh7ofduerluz/KKH-Revival-2.1.0-AllClothes.apk/file",
+  normal_none_own: "https://www.mediafire.com/file/gd7r2g60ntl3mmu/KKH-Revival-2.1.0-Normal.apk/file",
+  normal_gold_all: "https://www.mediafire.com/file/mxrgtto07t2xgtx/KKH-Revival-2.1.0-AllClothes-VIP.apk/file",
+  normal_gold_own: "https://www.mediafire.com/file/vs1b1r1nbhca1dv/KKH-Revival-2.1.0-Normal-VIP.apk/file",
+  mod_none:        "https://www.mediafire.com/file/1zwqwromsk133xn/KKH-Revival-2.1.0-ModMenu.apk/file",
+  mod_gold:        "https://www.mediafire.com/file/rl12uz8u91d62k9/KKH-Revival-2.1.0-ModMenu-VIP.apk/file"
 };
 
 const LABELS = {
@@ -431,7 +524,8 @@ const LABELS = {
   const step3    = wiz.querySelector('[data-step="3"]');
   const result   = document.getElementById('wizResult');
   const chosen   = document.getElementById('wizChosen');
-  const download = document.getElementById('wizDownload');
+  const dlMega   = document.getElementById('wizDownloadMega');
+  const dlMf     = document.getElementById('wizDownloadMf');
   const reset    = document.getElementById('wizReset');
 
   let ver = null, vip = null, clothes = null;
@@ -440,18 +534,22 @@ const LABELS = {
     wiz.querySelectorAll(selector).forEach(b => b.classList.remove('selected'));
   }
 
-  function showResult(key, label) {
-    const link = LINKS[key];
-    chosen.innerHTML = "You picked " + label;
+  function setBtn(btn, link, label) {
     if (link) {
-      download.href = link;
-      download.classList.remove('disabled');
-      download.textContent = "Download";
+      btn.href = link;
+      btn.classList.remove('disabled');
+      btn.textContent = label;
     } else {
-      download.href = "#";
-      download.classList.add('disabled');
-      download.textContent = "Link coming soon";
+      btn.href = "#";
+      btn.classList.add('disabled');
+      btn.textContent = "Soon";
     }
+  }
+
+  function showResult(key, label) {
+    chosen.innerHTML = "You picked " + label;
+    setBtn(dlMega, LINKS_MEGA[key], "MEGA");
+    setBtn(dlMf,   LINKS_MF[key],   "MediaFire");
     result.hidden = false;
   }
 
