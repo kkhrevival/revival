@@ -303,14 +303,23 @@ a { color: var(--gold-deep); }
        <details class="changelog"> as a new .changelog-entry (newest first). -->
   <section class="section">
     <h2>Update Notes</h2>
-    <p class="release-tag">v2.1.1</p>
+    <p class="release-tag">v2.2.0</p>
     <ul class="whatsnew">
-      <li>Added a <strong>Do Not Disturb</strong> button to the Mod Menu — temporarily stops incoming calls.</li>
-      <li>Added the <strong>Unlimited</strong> version (unlimited currencies).</li>
+      <li><strong>99 LookBook slots</strong> — loads more room to save your outfits.</li>
+      <li>Raul's <strong>"Snow Big Deal"</strong> storyline, available from <strong>December 26</strong> for players <strong>Level 12 and up</strong>.</li>
+      <li>Added a festive <strong>Santa hat app icon</strong> and a matching <strong>loading screen</strong>.</li>
     </ul>
 
     <details class="changelog">
       <summary>Old changelogs</summary>
+
+      <div class="changelog-entry">
+        <p class="release-tag">v2.1.1</p>
+        <ul class="whatsnew">
+          <li>Added a <strong>Do Not Disturb</strong> button to the Mod Menu — temporarily stops incoming calls.</li>
+          <li>Added the <strong>Unlimited</strong> version (unlimited currencies).</li>
+        </ul>
+      </div>
 
       <div class="changelog-entry">
         <p class="release-tag">v2.1.0</p>
@@ -500,34 +509,34 @@ a { color: var(--gold-deep); }
 <script>
 /* ========= Download wizard ========= */
 /* Two mirrors per file: MEGA and MediaFire. Paste links into the matching key.
-   Leave a link as "" and its button shows "Link coming soon" (disabled).
+   Leave a link as "" and its button shows "Soon" (disabled).
    Normal has a clothes choice (all = every outfit unlocked, own = only what you've unlocked).
    Mod Menu has no clothes link — it uses the in-game Unlock All Clothes toggle. */
 const LINKS_MEGA = {
-  normal_none_all: "https://mega.nz/file/WSRWUSZC#6GLdty0deCHts8_Q6XXH6vwawUFa8og-U2jRHLihguM",
-  normal_none_own: "https://mega.nz/file/GKICTT6S#J4RGjYnHgrAT1vOw2dVPpkJ-Xi8zV-NVhzoMqw7bNBI",
-  normal_gold_all: "https://mega.nz/file/HGxXhQiB#CX3MB_gXJYecQ6LZNUtSHMZsJ10x8a74RVjMnR-shAo",
-  normal_gold_own: "https://mega.nz/file/KHYXxJiK#VhcvcsAYoWmAHZsdLnrCXhexaoEUi8_Su-FuIp9xXyg",
-  mod_none:        "https://mega.nz/file/XKZjhIKQ#zsLdY_lBJi-hE_mEduX9dogNMsxzoBjsEO3VtJrPP2I",
-  mod_gold:        "https://mega.nz/file/6a5D2LgT#2PmWJ5-IYkJon-03uE2nXkWgiGGUcnaCh-S8OydMLXc",
-  unlim_none_all:  "https://mega.nz/file/zDgjERyb#7kKLv1HJ7_1jfN-9ekHufcw-ojgl3kxm5UN492iJwsE",
-  unlim_none_own:  "https://mega.nz/file/jCZEXabY#_zW7Mbc7jQ2eZHVsXnb3FtP8cWYR267lWH6fIJyuOWk",
-  unlim_gold_all:  "https://mega.nz/file/7XwUiYhQ#BX8__h5WL-jUONYVjwRuSokp1zSgkpm7V1BkbxTaCog",
-  unlim_gold_own:  "https://mega.nz/file/rSZWAKyI#mww7d0evEmNRM5E5wbrKP20gBpVp9KW8mkt9KhxR7Ng"
+  normal_none_all: "https://mega.nz/file/GWRj3ZhY#XtaI_krJ35iX7WdZFT1byd7NCuVUW3C3_IyZQZ9ryDw",
+  normal_none_own: "https://mega.nz/file/XCpjGRoT#sS2XYep64eBSUWOJx5lxz4TgqbJvA-hT9DvjWSoNP0M",
+  normal_gold_all: "https://mega.nz/file/Tbhk2SBK#49AYBAFE9mn-c3ZbNMMKwRr_NJ1Yc9VP3qKkQZHwgbs",
+  normal_gold_own: "https://mega.nz/file/iCp0XZCB#3DUl63KpmOx-2-VHehZ4d35nNVbwU2YYrMlzcPMnbHA",
+  mod_none:        "https://mega.nz/file/KHZwzBQB#m5dDgizjsvV2WnX_VI5QxfYcGxyWT-_5iF7PHm0KGoA",
+  mod_gold:        "https://mega.nz/file/LDRnSLwB#-uvM-W17U0m8uV3MxLqJv3AKSN8w9OP45qe-iJZKvqY",
+  unlim_none_all:  "https://mega.nz/file/eT4FCSII#UqgsW8pbgIYPmpJB2MwzmjOOHuegSskPh6qqBRMP4cU",
+  unlim_none_own:  "https://mega.nz/file/GOhmzDBR#YqPcEuQC5O1Rck-c2kongSdk5RV-9cyiwZWmdbYmauA",
+  unlim_gold_all:  "https://mega.nz/file/CHxxkKqJ#xGrXDwVv4Y7_LlLwVtA_Vnq5O3KoIGGf5EVWmh1n9SY",
+  unlim_gold_own:  "https://mega.nz/file/DeJ0CJaD#H9CXq3-iOmafSecxnHd2QZqcnIrxlALKagQGKnoVbK4"
 };
 
-/* MediaFire mirrors — paste the matching links here. */
+/* MediaFire mirrors — blank during the v2.2.0 upload. Paste links back in once done. */
 const LINKS_MF = {
-  normal_none_all: "https://www.mediafire.com/file/d68wh7ofduerluz/KKH-Revival-2.1.0-AllClothes.apk/file",
-  normal_none_own: "https://www.mediafire.com/file/gd7r2g60ntl3mmu/KKH-Revival-2.1.0-Normal.apk/file",
-  normal_gold_all: "https://www.mediafire.com/file/mxrgtto07t2xgtx/KKH-Revival-2.1.0-AllClothes-VIP.apk/file",
-  normal_gold_own: "https://www.mediafire.com/file/vs1b1r1nbhca1dv/KKH-Revival-2.1.0-Normal-VIP.apk/file",
-  mod_none:        "https://www.mediafire.com/file/6zc8ylj79lpjvun/KKH-Revival-2.1.1-ModMenu.apk/file",
-  mod_gold:        "https://www.mediafire.com/file/dnk2kl7spoj9yu6/KKH-Revival-2.1.1-ModMenu-VIP.apk/file",
-  unlim_none_all:  "https://www.mediafire.com/file/z8ngl9naqt008nn/KKH-Revival-2.1.0-Unlimited-AllClothes.apk/file",
-  unlim_none_own:  "https://www.mediafire.com/file/41ig442u0jsd4pz/KKH-Revival-2.1.0-Unlimited.apk/file",
-  unlim_gold_all:  "https://www.mediafire.com/file/bgo0740a0az4j7x/KKH-Revival-2.1.0-Unlimited-AllClothes-VIP.apk/file",
-  unlim_gold_own:  "https://www.mediafire.com/file/43umi1fbxyna3h8/KKH-Revival-2.1.0-Unlimited-VIP.apk/file"
+  normal_none_all: "",
+  normal_none_own: "",
+  normal_gold_all: "",
+  normal_gold_own: "",
+  mod_none:        "",
+  mod_gold:        "",
+  unlim_none_all:  "",
+  unlim_none_own:  "",
+  unlim_gold_all:  "",
+  unlim_gold_own:  ""
 };
 
 const LABELS = {
@@ -637,9 +646,9 @@ const LABELS = {
   });
 })();
 </script>
-      <script data-goatcounter="https://kkhrevival.goatcounter.com/count"
+<script data-goatcounter="https://kkhrevival.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-   <script>
+<script>
 (function () {
   function sel(attr) {
     var el = document.querySelector('#wizard [data-' + attr + '].selected');
