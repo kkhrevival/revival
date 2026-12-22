@@ -302,15 +302,23 @@ a { color: var(--gold-deep); }
        <details class="changelog"> as a new .changelog-entry (newest first). -->
   <section class="section">
     <h2>Update Notes</h2>
-    <p class="release-tag">v2.1.0</p>
+    <p class="release-tag">v2.1.1</p>
     <ul class="whatsnew">
-      <li><strong>Fixed dyeing clothes</strong> in the Mod Menu version.</li>
-      <li>Attempted to fix the bug where <strong>pets and Kollections</strong> disappear.</li>
-      <li>Attempted to fix the <strong>Mod Menu not opening</strong> on some devices.</li>
+      <li>Added a <strong>Do Not Disturb</strong> button to the Mod Menu — temporarily stops incoming calls.</li>
+      <li>Added the <strong>Unlimited</strong> version (unlimited currencies).</li>
     </ul>
 
     <details class="changelog">
       <summary>Old changelogs</summary>
+
+      <div class="changelog-entry">
+        <p class="release-tag">v2.1.0</p>
+        <ul class="whatsnew">
+          <li><strong>Fixed dyeing clothes</strong> in the Mod Menu version.</li>
+          <li>Attempted to fix the bug where <strong>pets and Kollections</strong> disappear.</li>
+          <li>Attempted to fix the <strong>Mod Menu not opening</strong> on some devices.</li>
+        </ul>
+      </div>
 
       <div class="changelog-entry">
         <p class="release-tag">Full version release</p>
@@ -391,6 +399,7 @@ a { color: var(--gold-deep); }
 
     <ul class="feature-list">
       <li>Unlock all clothes <span class="muted">(toggle)</span></li>
+      <li>Do Not Disturb <span class="muted">(blocks all incoming calls until you turn it off)</span></li>
       <li>No-drain cash</li>
       <li>No-drain energy <span class="muted">(broken on some emulators and devices)</span></li>
       <li>No-drain K-Stars</li>
@@ -498,10 +507,12 @@ const LINKS_MEGA = {
   normal_none_own: "https://mega.nz/file/GKICTT6S#J4RGjYnHgrAT1vOw2dVPpkJ-Xi8zV-NVhzoMqw7bNBI",
   normal_gold_all: "https://mega.nz/file/HGxXhQiB#CX3MB_gXJYecQ6LZNUtSHMZsJ10x8a74RVjMnR-shAo",
   normal_gold_own: "https://mega.nz/file/KHYXxJiK#VhcvcsAYoWmAHZsdLnrCXhexaoEUi8_Su-FuIp9xXyg",
-  mod_none:        "https://mega.nz/file/HG4zEL4I#HXlcA5gD3gF-SVncb7-isoNT_xvReWVUtaJXi39Gmy8",
-  mod_gold:        "https://mega.nz/file/zehBnTAB#eifi17HzRPgFkIp0gD3Ck9TNvzgLnw7l08r9Cp0lzoM",
-  unlim_all:       "https://mega.nz/file/zDgjERyb#7kKLv1HJ7_1jfN-9ekHufcw-ojgl3kxm5UN492iJwsE",
-  unlim_own:       "https://mega.nz/file/jCZEXabY#_zW7Mbc7jQ2eZHVsXnb3FtP8cWYR267lWH6fIJyuOWk"
+  mod_none:        "https://mega.nz/file/XKZjhIKQ#zsLdY_lBJi-hE_mEduX9dogNMsxzoBjsEO3VtJrPP2I",
+  mod_gold:        "https://mega.nz/file/6a5D2LgT#2PmWJ5-IYkJon-03uE2nXkWgiGGUcnaCh-S8OydMLXc",
+  unlim_none_all:  "https://mega.nz/file/zDgjERyb#7kKLv1HJ7_1jfN-9ekHufcw-ojgl3kxm5UN492iJwsE",
+  unlim_none_own:  "https://mega.nz/file/jCZEXabY#_zW7Mbc7jQ2eZHVsXnb3FtP8cWYR267lWH6fIJyuOWk",
+  unlim_gold_all:  "https://mega.nz/file/7XwUiYhQ#BX8__h5WL-jUONYVjwRuSokp1zSgkpm7V1BkbxTaCog",
+  unlim_gold_own:  "https://mega.nz/file/rSZWAKyI#mww7d0evEmNRM5E5wbrKP20gBpVp9KW8mkt9KhxR7Ng"
 };
 
 /* MediaFire mirrors — paste the matching links here. */
@@ -510,10 +521,12 @@ const LINKS_MF = {
   normal_none_own: "https://www.mediafire.com/file/gd7r2g60ntl3mmu/KKH-Revival-2.1.0-Normal.apk/file",
   normal_gold_all: "https://www.mediafire.com/file/mxrgtto07t2xgtx/KKH-Revival-2.1.0-AllClothes-VIP.apk/file",
   normal_gold_own: "https://www.mediafire.com/file/vs1b1r1nbhca1dv/KKH-Revival-2.1.0-Normal-VIP.apk/file",
-  mod_none:        "https://www.mediafire.com/file/1zwqwromsk133xn/KKH-Revival-2.1.0-ModMenu.apk/file",
-  mod_gold:        "https://www.mediafire.com/file/rl12uz8u91d62k9/KKH-Revival-2.1.0-ModMenu-VIP.apk/file",
-  unlim_all:       "https://www.mediafire.com/file/z8ngl9naqt008nn/KKH-Revival-2.1.0-Unlimited-AllClothes.apk/file",
-  unlim_own:       "https://www.mediafire.com/file/41ig442u0jsd4pz/KKH-Revival-2.1.0-Unlimited.apk/file"
+  mod_none:        "https://www.mediafire.com/file/6zc8ylj79lpjvun/KKH-Revival-2.1.1-ModMenu.apk/file",
+  mod_gold:        "",
+  unlim_none_all:  "https://www.mediafire.com/file/z8ngl9naqt008nn/KKH-Revival-2.1.0-Unlimited-AllClothes.apk/file",
+  unlim_none_own:  "https://www.mediafire.com/file/41ig442u0jsd4pz/KKH-Revival-2.1.0-Unlimited.apk/file",
+  unlim_gold_all:  "https://www.mediafire.com/file/bgo0740a0az4j7x/KKH-Revival-2.1.0-Unlimited-AllClothes-VIP.apk/file",
+  unlim_gold_own:  "https://www.mediafire.com/file/43umi1fbxyna3h8/KKH-Revival-2.1.0-Unlimited-VIP.apk/file"
 };
 
 const LABELS = {
@@ -564,21 +577,6 @@ const LABELS = {
 
   function recompute() {
     if (!ver) { step2.hidden = true; step3.hidden = true; result.hidden = true; return; }
-
-    /* Unlimited path — no VIP, just a clothes choice (shown as step 2) */
-    if (ver === 'unlim') {
-      step2.hidden = true;
-      step3.hidden = false;
-      clothesNum.textContent = "2";
-      if (clothes) {
-        showResult("unlim_" + clothes,
-          "<b>Unlimited</b> · <b>" + LABELS[clothes] + "</b>");
-      } else {
-        result.hidden = true;
-      }
-      return;
-    }
-
     step2.hidden = false;
 
     if (ver === 'mod') {
@@ -591,13 +589,12 @@ const LABELS = {
       return;
     }
 
-    /* Normal path — VIP then the clothes step (shown as step 3) */
-    clothesNum.textContent = "3";
+    /* Normal & Unlimited — VIP then the clothes step */
     if (!vip) { step3.hidden = true; result.hidden = true; return; }
     step3.hidden = false;
     if (clothes) {
-      showResult("normal_" + vip + "_" + clothes,
-        "<b>Normal</b> · <b>" + LABELS[vip] + "</b> · <b>" + LABELS[clothes] + "</b>");
+      showResult(ver + "_" + vip + "_" + clothes,
+        "<b>" + LABELS[ver] + "</b> · <b>" + LABELS[vip] + "</b> · <b>" + LABELS[clothes] + "</b>");
     } else {
       result.hidden = true;
     }
