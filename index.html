@@ -278,6 +278,36 @@ a { color: var(--gold-deep); }
 }
 </style>
 </head>
+   <script data-goatcounter="https://kkhrevival.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+   <script>
+(function () {
+  function sel(attr) {
+    var el = document.querySelector('#wizard [data-' + attr + '].selected');
+    return el ? el.getAttribute('data-' + attr) : null;
+  }
+  function currentKey() {
+    var ver = sel('ver'), vip = sel('vip'), clo = sel('clothes');
+    if (ver === 'mod') return vip ? 'mod_' + vip : 'unknown';
+    if (ver && vip && clo) return ver + '_' + vip + '_' + clo;
+    return ver || 'unknown';
+  }
+  function track(mirror) {
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      var k = currentKey();
+      window.goatcounter.count({
+        path:  'download/' + mirror + '/' + k,
+        title: 'Download (' + mirror + ') ' + k,
+        event: true
+      });
+    }
+  }
+  var mega = document.getElementById('wizDownloadMega');
+  var mf   = document.getElementById('wizDownloadMf');
+  if (mega) mega.addEventListener('click', function () { track('mega'); });
+  if (mf)   mf.addEventListener('click', function () { track('mediafire'); });
+})();
+</script>
 <body>
 <div class="wrap">
 
