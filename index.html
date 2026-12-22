@@ -333,7 +333,7 @@ a { color: var(--gold-deep); }
       <strong>Every version</strong> comes with unlimited diamonds and dyes — there's currently no other way to get them.
     </div>
     <div class="note">
-      <strong>A note on clothes:</strong> for the <strong>Normal</strong> version you choose whether <strong>all clothes</strong> are unlocked (including SYS and seasonal events) or only the ones you've unlocked yourself. The <strong>Mod Menu</strong> version includes an <strong>Unlock All Clothes</strong> toggle you can switch anytime.
+      <strong>A note on clothes:</strong> for the <strong>Normal</strong> and <strong>Unlimited</strong> versions you choose whether <strong>all clothes</strong> are unlocked (including SYS and seasonal events) or only the ones you've unlocked yourself. The <strong>Mod Menu</strong> version includes an <strong>Unlock All Clothes</strong> toggle you can switch anytime.
     </div>
 
     <h3>Pick your version</h3>
@@ -347,6 +347,9 @@ a { color: var(--gold-deep); }
           <button type="button" class="wiz-btn" data-ver="mod">Mod Menu
             <small>Adds the in-game mod menu</small>
           </button>
+          <button type="button" class="wiz-btn" data-ver="unlim">Unlimited
+            <small>Unlimited currencies, no menu</small>
+          </button>
         </div>
       </div>
 
@@ -359,7 +362,7 @@ a { color: var(--gold-deep); }
       </div>
 
       <div class="wiz-step" data-step="3" hidden>
-        <p class="wiz-q"><span class="num">3</span> Clothes?</p>
+        <p class="wiz-q"><span class="num" id="clothesNum">3</span> Clothes?</p>
         <div class="wiz-opts">
           <button type="button" class="wiz-btn" data-clothes="all">All clothes unlocked</button>
           <button type="button" class="wiz-btn" data-clothes="own">Only what I've unlocked</button>
@@ -496,7 +499,9 @@ const LINKS_MEGA = {
   normal_gold_all: "https://mega.nz/file/HGxXhQiB#CX3MB_gXJYecQ6LZNUtSHMZsJ10x8a74RVjMnR-shAo",
   normal_gold_own: "https://mega.nz/file/KHYXxJiK#VhcvcsAYoWmAHZsdLnrCXhexaoEUi8_Su-FuIp9xXyg",
   mod_none:        "https://mega.nz/file/HG4zEL4I#HXlcA5gD3gF-SVncb7-isoNT_xvReWVUtaJXi39Gmy8",
-  mod_gold:        "https://mega.nz/file/zehBnTAB#eifi17HzRPgFkIp0gD3Ck9TNvzgLnw7l08r9Cp0lzoM"
+  mod_gold:        "https://mega.nz/file/zehBnTAB#eifi17HzRPgFkIp0gD3Ck9TNvzgLnw7l08r9Cp0lzoM",
+  unlim_all:       "https://mega.nz/file/zDgjERyb#7kKLv1HJ7_1jfN-9ekHufcw-ojgl3kxm5UN492iJwsE",
+  unlim_own:       "https://mega.nz/file/jCZEXabY#_zW7Mbc7jQ2eZHVsXnb3FtP8cWYR267lWH6fIJyuOWk"
 };
 
 /* MediaFire mirrors — paste the matching links here. */
@@ -506,12 +511,15 @@ const LINKS_MF = {
   normal_gold_all: "https://www.mediafire.com/file/mxrgtto07t2xgtx/KKH-Revival-2.1.0-AllClothes-VIP.apk/file",
   normal_gold_own: "https://www.mediafire.com/file/vs1b1r1nbhca1dv/KKH-Revival-2.1.0-Normal-VIP.apk/file",
   mod_none:        "https://www.mediafire.com/file/1zwqwromsk133xn/KKH-Revival-2.1.0-ModMenu.apk/file",
-  mod_gold:        "https://www.mediafire.com/file/rl12uz8u91d62k9/KKH-Revival-2.1.0-ModMenu-VIP.apk/file"
+  mod_gold:        "https://www.mediafire.com/file/rl12uz8u91d62k9/KKH-Revival-2.1.0-ModMenu-VIP.apk/file",
+  unlim_all:       "https://www.mediafire.com/file/z8ngl9naqt008nn/KKH-Revival-2.1.0-Unlimited-AllClothes.apk/file",
+  unlim_own:       "https://www.mediafire.com/file/41ig442u0jsd4pz/KKH-Revival-2.1.0-Unlimited.apk/file"
 };
 
 const LABELS = {
   normal: "Normal",
   mod:    "Mod Menu",
+  unlim:  "Unlimited",
   none:   "No VIP",
   gold:   "Gold VIP",
   all:    "All clothes unlocked",
@@ -526,6 +534,7 @@ const LABELS = {
   const chosen   = document.getElementById('wizChosen');
   const dlMega   = document.getElementById('wizDownloadMega');
   const dlMf     = document.getElementById('wizDownloadMf');
+  const clothesNum = document.getElementById('clothesNum');
   const reset    = document.getElementById('wizReset');
 
   let ver = null, vip = null, clothes = null;
@@ -555,6 +564,21 @@ const LABELS = {
 
   function recompute() {
     if (!ver) { step2.hidden = true; step3.hidden = true; result.hidden = true; return; }
+
+    /* Unlimited path — no VIP, just a clothes choice (shown as step 2) */
+    if (ver === 'unlim') {
+      step2.hidden = true;
+      step3.hidden = false;
+      clothesNum.textContent = "2";
+      if (clothes) {
+        showResult("unlim_" + clothes,
+          "<b>Unlimited</b> · <b>" + LABELS[clothes] + "</b>");
+      } else {
+        result.hidden = true;
+      }
+      return;
+    }
+
     step2.hidden = false;
 
     if (ver === 'mod') {
@@ -567,7 +591,8 @@ const LABELS = {
       return;
     }
 
-    /* Normal path — adds the clothes step */
+    /* Normal path — VIP then the clothes step (shown as step 3) */
+    clothesNum.textContent = "3";
     if (!vip) { step3.hidden = true; result.hidden = true; return; }
     step3.hidden = false;
     if (clothes) {
