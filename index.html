@@ -86,6 +86,44 @@ a { color: var(--gold-deep); }
 .intro { font-size: .95rem; color: var(--fg-muted); margin: 0 0 2.5rem; }
 .intro strong { color: var(--fg); }
 
+/* ── Platform banner ── */
+.platforms { margin: 0 0 2.75rem; }
+.platforms h2 {
+  font-size: 1.2rem; text-align: center; margin: 0 0 1.2rem;
+  border: none; padding: 0;
+}
+.platform-cards { display: flex; gap: 1rem; flex-wrap: wrap; }
+.platform-card {
+  flex: 1; min-width: 240px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--divider);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.35rem;
+  display: flex; flex-direction: column;
+}
+.platform-card.ours { border-color: var(--gold); box-shadow: var(--shadow-sm); }
+.platform-card .pc-icon { font-size: 1.7rem; margin-bottom: .5rem; }
+.platform-card h3 { margin: 0 0 .4rem; font-size: 1.05rem; color: var(--fg); }
+.platform-card p { margin: 0 0 1.1rem; font-size: .88rem; color: var(--fg-muted); flex: 1; }
+.platform-card .pc-btn {
+  display: inline-block; text-align: center;
+  font-weight: 600; font-size: .9rem; text-decoration: none;
+  padding: .65rem 1.1rem; border-radius: 999px;
+  transition: filter .15s, transform .15s, background .15s;
+}
+.platform-card .pc-btn:hover { transform: translateY(-1px); }
+.platform-card.ours .pc-btn {
+  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+  color: #3a2b0d; box-shadow: var(--shadow-sm);
+}
+.platform-card.ours .pc-btn:hover { filter: brightness(1.05); }
+.platform-card.ios .pc-btn {
+  background: var(--bg); color: var(--gold-deep);
+  border: 1.5px solid var(--gold);
+}
+.platform-card.ios .pc-btn:hover { background: var(--gold-wash); }
+.platform-note { margin: 1rem 0 0; text-align: center; font-size: .82rem; color: var(--fg-muted); }
+
 /* ── Sections ── */
 .section { margin-bottom: 2.75rem; }
 .section > h2 {
@@ -298,6 +336,26 @@ a { color: var(--gold-deep); }
     never be fully restored.
   </p>
 
+  <!-- ══════════ PLATFORM BANNER ══════════ -->
+  <section class="platforms">
+    <h2>Which device are you on?</h2>
+    <div class="platform-cards">
+      <div class="platform-card ours">
+        <div class="pc-icon">📱 💻</div>
+        <h3>Android, PC, Laptop or Mac</h3>
+        <p>You're in the right place! Grab the full Revival below — natively on 64-bit Android, or on Windows and Mac through an emulator.</p>
+        <a class="pc-btn" href="#downloads">↓ Jump to downloads</a>
+      </div>
+      <div class="platform-card ios">
+        <div class="pc-icon">🍎</div>
+        <h3>iPhone or iPad (iOS)</h3>
+        <p>We don't have an iOS build. Another developer, notaspider, has been working on an iOS version — you can get it from their archive.</p>
+        <a class="pc-btn" href="https://archive.notaspider.dev/details/kim-kardashian-hollywood-offline" target="_blank" rel="noopener">Get the iOS version →</a>
+      </div>
+    </div>
+    <p class="platform-note">That archive also hosts an Android build of the original 2014 <em>KKH</em>, if you're after the classic version.</p>
+  </section>
+
   <!-- ══════════ UPDATE NOTES ══════════ -->
   <!-- NEW RELEASE: put the latest notes here. Move the previous block down into
        <details class="changelog"> as a new .changelog-entry (newest first). -->
@@ -344,7 +402,7 @@ a { color: var(--gold-deep); }
   </section>
 
   <!-- ══════════ DOWNLOADS ══════════ -->
-  <section class="section">
+  <section class="section" id="downloads">
     <h2>Downloads</h2>
 
     <div class="note">
@@ -440,7 +498,7 @@ a { color: var(--gold-deep); }
 
     <div class="faq">
       <p class="faq-q">Is there an iOS version?</p>
-      <p class="faq-a">There are some people working on an iOS version. Nothing to announce for now.</p>
+      <p class="faq-a">Not from us yet. Another developer, <strong>notaspider</strong>, has been working on an iOS version of KKH — you can find it on their <a href="https://archive.notaspider.dev/details/kim-kardashian-hollywood-offline" target="_blank" rel="noopener">archive page</a>. That page also hosts an Android build of the original 2014 version of the game.</p>
     </div>
 
     <div class="faq">
@@ -498,6 +556,9 @@ a { color: var(--gold-deep); }
     <p class="faq-a" style="margin-top:.75rem;">
       <em>Kim Kardashian: Hollywood</em> and all related names, characters, artwork, logos and trademarks belong to their respective owners.
     </p>
+    <p class="faq-a" style="margin-top:.75rem;">
+      The iOS version and the original 2014 Android build linked above are the work of a separate developer (notaspider) and are not part of this project.
+    </p>
   </section>
 
   <div class="footer">
@@ -525,7 +586,7 @@ const LINKS_MEGA = {
   unlim_gold_own:  "https://mega.nz/file/DeJ0CJaD#H9CXq3-iOmafSecxnHd2QZqcnIrxlALKagQGKnoVbK4"
 };
 
-/* MediaFire mirrors — blank during the v2.2.0 upload. Paste links back in once done. */
+/* MediaFire mirrors. */
 const LINKS_MF = {
   normal_none_all: "https://www.mediafire.com/file/mw4knv38lnjxrg1/KKH-Revival-2.2.0-AllClothes.apk/file",
   normal_none_own: "https://www.mediafire.com/file/85zj9tbxmwh6kaq/KKH-Revival-2.2.0-Normal.apk/file",
